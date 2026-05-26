@@ -1,27 +1,50 @@
-# WbBlockly
+# wb-blockly
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 16.0.3.
+Визуальный редактор сценариев [wb-rules](https://github.com/wirenboard/wb-rules) на базе [Google Blockly](https://github.com/google/blockly). Позволяет собирать правила автоматизации Wiren Board из блоков, без написания JavaScript вручную.
 
-## Development server
+## Возможности
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+- Подгрузка списка топиков из MQTT-брокера контроллера.
+- Создание виртуальных устройств wb-rules.
+- Создание функций и правил.
+- Математика (округление, тригонометрия, корни и т.п.), работа со списками и переменными, циклы и таймеры.
+- Сохранение/загрузка схем (`.blockly`) и экспорт результата в `.js`.
 
-## Code scaffolding
+Краткая инструкция со скриншотами — в [src/assets/manual/base/wb-blockly.md](src/assets/manual/base/wb-blockly.md). Внутри приложения она же доступна на странице `/manual`.
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## Стек
 
-## Build
+- Angular CLI 16
+- Blockly 9.3.x
+- PrimeNG 16
+- ngx-mqtt
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+## Разработка
 
-## Running unit tests
+```bash
+npm install
+npm start       # ng serve, http://localhost:4200
+```
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+Production-сборка:
 
-## Running end-to-end tests
+```bash
+npm run build_prod
+# артефакты в dist/wb-blockly
+```
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+Тесты (Karma/Jasmine):
 
-## Further help
+```bash
+npm test
+```
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+## История проекта
+
+Изначальный код написан **yaabutorin** в 2023–2025 годах и был доступен по адресу <http://yaabutorin.temp.swtest.ru/editor>. 28 апреля 2026 автор передал исходники Wiren Board для дальнейшего развития под лицензией MIT с сохранением авторства.
+
+Все оригинальные коммиты автора сохранены в истории git до тега `upstream` включительно. Подробнее — в [NOTICE.md](NOTICE.md).
+
+## Лицензия
+
+MIT, см. [LICENSE](LICENSE).
